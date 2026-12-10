@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232406-9543-TwoConformallyRigidButNotOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there graphs that are 2-conformally rigid but not 1-conformally rigid?",
+          "title": "Two-conformally rigid graphs that are not one-conformally rigid",
+          "value": "The question tests whether simultaneous optimization of the two extremal Laplacian sums at uniform weights forces simultaneous optimization of the individual extremal eigenvalues."
+        },
+        "zh": {
+          "statement": "是否存在具有二阶共形刚性而缺乏一阶共形刚性的图？",
+          "title": "具有二阶共形刚性而缺乏一阶共形刚性的图",
+          "value": "本题检验均匀边权同时优化两端各两个拉普拉斯特征值之和时，是否也会同时优化两端的单个特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henrique Assumpção",
+          "Gabriel Coutinho",
+          "Chris Godsil"
+        ],
+        "locator": "arXiv:2605.08508v2, Section 9, Conclusion, printed page 20, first paragraph, second question. See equation (1) and Definition 1.2 for the conventions.",
+        "path": "README.md",
+        "prior_credit": "Assumpção, Coutinho and Godsil posed the question in the cited preprint. The pinned Trureturing proof supplies a five-vertex witness.",
+        "revision": "22a5fe6c6c7e2440395b95228585cfa2c246347d",
+        "sha256": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305"
+      },
+      "state": "preparing",
+      "target_digest": "72ab945f21d3edcd545e7398b33c418ef1b3f4817f76bac1cce6a6f91ea140a5"
+    }
+  }
 }
