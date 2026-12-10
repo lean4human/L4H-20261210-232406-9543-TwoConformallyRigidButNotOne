@@ -24,6 +24,30 @@
           "value": "本题检验均匀边权同时优化两端各两个拉普拉斯特征值之和时，是否也会同时优化两端的单个特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonnegative weights include zero. A weighting can disconnect the support even for a connected graph. The lower sum skips just the first spectral position, so any additional zero eigenvalues still count. The order-two conjunct requires at least three vertices.",
+        "correspondence": {
+          "conclusion": "The target asserts existence of a graph satisfying both order-two inequalities together with failure of the complete order-one condition.",
+          "correspondence": "Relabeling the vertices enumerates them by a finite initial interval. Ordered adjacent endpoint pairs represent the unordered edges bijectively. Reversing the Hermitian eigenvalue index yields the source ordering, and shifting to zero-based indices yields the source sums.",
+          "definitions": "The introduction on printed pages one through three gives the weighted Laplacian, the normalization, the increasing spectrum, the two sums with multiplicity, and the two inequalities at the uniform weighting.",
+          "hypotheses": "The graph is finite, simple, connected, undirected and has an edge. The compared weightings range independently over the same closed simplex of nonnegative real edge weights with fixed total weight.",
+          "reviewer": "site-review-4dmaqTCjIKxzVZM7lkaFFerrDWTUyzPhG4CkXFtMnzE",
+          "scope": "The independent existence question is in Section 9 of the external preprint by Assumpção, Coutinho and Godsil. Trureturing is credited for the later formal solution. The neighboring questions concern different ranges or different optimization objectives.",
+          "source_statement": "The second question in the first paragraph on printed page 20 of arXiv version two asks for a graph with order-two conformal rigidity and failure of order-one conformal rigidity."
+        },
+        "dependencies": "The mathematical correspondence uses the source introduction, equation one, Definition 1.2 and Section 9. The target uses Mathlib's finite graphs, real matrices and ordered Hermitian eigenvalues. The pinned Trureturing theorem is a subsequent proof of the target.",
+        "domains": "The vertex number is natural, vertices use a finite type, weights and matrix entries are real, and the order ranges from one through one less than the vertex number.",
+        "evidence": {
+          "audit_sha256": "d7d111c13069c24d91e638f920eed66ebc55e51aaf277e1f4c9acee1753b74c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eb9095082c1bca2fe51e927ddb82c75f440af5faa885348b4afcfcedce535cdf"
+        },
+        "nonvacuity": "The all-ones weighting always has the required total and lies in the admissible set. The explicit adjacency condition excludes edgeless graphs, and the connected graph from the pinned result supplies an eligible witness.",
+        "preparer": "site-publication-22a5fe6c6c7e2440395b95228585cfa2c246347d",
+        "reviewer": "site-review-4dmaqTCjIKxzVZM7lkaFFerrDWTUyzPhG4CkXFtMnzE",
+        "source_sha256": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305",
+        "target_digest": "72ab945f21d3edcd545e7398b33c418ef1b3f4817f76bac1cce6a6f91ea140a5"
+      },
       "source": {
         "authors": [
           "Henrique Assumpção",
@@ -36,7 +60,7 @@
         "revision": "22a5fe6c6c7e2440395b95228585cfa2c246347d",
         "sha256": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "72ab945f21d3edcd545e7398b33c418ef1b3f4817f76bac1cce6a6f91ea140a5"
     }
   }
