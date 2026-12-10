@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple connected undirected graph with $n=|V|$ and at least one edge.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∃ n : ℕ, ∃ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each undirected edge once.",
+      "id": "edge-index",
+      "lean_fragment": "    let Edge := {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2}\n    letI : Fintype Edge := Fintype.ofFinite Edge",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible weighting belongs to the closed simplex\n\n$$\n\\Delta_E=\\left\\{w\\in\\mathbb{R}^{E}: w_e\\ge 0\\ \\text{for every }e\\in E,\\quad \\sum_{e\\in E}w_e=|E|\\right\\}.\n$$",
+      "id": "admissible-weights",
+      "lean_fragment": "    let validWeight : (Edge → ℝ) → Prop := fun w =>\n      (∀ e : Edge, 0 ≤ w e) ∧ ∑ e : Edge, w e = (Fintype.card Edge : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\in V$, let $e_a$ be the standard basis vector at $a$. Use the unnormalized weighted Laplacian\n\n$$\nL(w)=\\sum_{\\{a,b\\}\\in E}w_{\\{a,b\\}}(e_a-e_b)(e_a-e_b)^{\\mathsf T}.\n$$",
+      "id": "weighted-laplacian",
+      "lean_fragment": "    let laplacian : (Edge → ℝ) → Matrix (Fin n) (Fin n) ℝ := fun w =>\n      Matrix.of (fun row col =>\n        ∑ e : Edge, w e *\n          ((if row = e.val.1 then 1 else 0) - (if row = e.val.2 then 1 else 0)) *\n          ((if col = e.val.1 then 1 else 0) - (if col = e.val.2 then 1 else 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write its eigenvalues in increasing order as $0=\\lambda_1(w)\\le\\cdots\\le\\lambda_n(w)$, with multiplicity. Discard the first zero when taking the smallest nontrivial eigenvalues and retain any further zeros.",
+      "id": "ordered-spectrum",
+      "lean_fragment": "    let eigenvalue : (Edge → ℝ) → Fin n → ℝ := fun w i =>\n      let h : (laplacian w).IsHermitian := by\n        apply Matrix.IsHermitian.ext\n        intro row col\n        simp only [laplacian, Matrix.of_apply, star_trivial]\n        apply Finset.sum_congr rfl\n        intro e he\n        ring\n      h.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i.rev)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k<n$, set\n\n$$\ns_k(w)=\\sum_{i=2}^{k+1}\\lambda_i(w),\\qquad S_k(w)=\\sum_{i=n-k+1}^{n}\\lambda_i(w).\n$$",
+      "id": "spectral-sums",
+      "lean_fragment": "    let smallestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n      ∑ i : Fin n, if 0 < i.val ∧ i.val ≤ k then eigenvalue w i else 0\n    let largestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n      ∑ i : Fin n, if n ≤ i.val + k then eigenvalue w i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbf 1$ be the all-ones weighting.",
+      "id": "uniform-weighting",
+      "lean_fragment": "    let uniform : Edge → ℝ := fun _ => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbf 1$ be the all-ones weighting. The graph is $k$-conformally rigid if for all $w,u\\in\\Delta_E$,\n\n$$\ns_k(w)\\le s_k(\\mathbf 1),\\qquad S_k(\\mathbf 1)\\le S_k(u).\n$$",
+      "id": "rigidity-extrema",
+      "lean_fragment": "    let conformallyRigid : ℕ → Prop := fun k =>\n      1 ≤ k ∧ k < n ∧\n        ∀ (w u : Edge → ℝ), validWeight w → validWeight u →\n          smallestSum w k ≤ smallestSum uniform k ∧\n            largestSum uniform k ≤ largestSum u k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there graphs that are 2-conformally rigid but not 1-conformally rigid?",
+      "id": "existence-and-failure",
+      "lean_fragment": "    G.Connected ∧ (∃ a : Fin n, ∃ b : Fin n, G.Adj a b) ∧\n      conformallyRigid 2 ∧ ¬ conformallyRigid 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22a5fe6c6c7e2440395b95228585cfa2c246347d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states that a finite simple connected graph with an edge has both order-two extrema at uniform weights and fails order-one conformal rigidity. It uses the full closed simplex of nonnegative real weights with total weight equal to the edge count.",
+      "credit": "Henrique Assumpção, Gabriel Coutinho, and Chris Godsil posed this existence question in Section 9 of Total Conformal Rigidity in Graphs. The Trureturing theorem result supplies the subsequent affirmative formal solution.",
+      "motivation": "The question tests whether uniform edge weights can optimize both two-term Laplacian sums even when some admissible weighting improves an individual extremal eigenvalue. The lower sum omits only the forced first zero eigenvalue.",
+      "statement": "Are there graphs that are 2-conformally rigid but not 1-conformally rigid?",
+      "title": "Two-conformally rigid graphs that are not one-conformally rigid"
+    },
+    "zh": {
+      "contribution": "Lean 命题断言存在至少有一条边的有限简单连通无向图，均匀边权达到两项二阶极值而一阶共形刚性失败。边权为非负实数，总和等于边数，并允许零权。",
+      "credit": "Henrique Assumpção、Gabriel Coutinho 和 Chris Godsil 在《Total Conformal Rigidity in Graphs》第九节提出该存在性问题。后续肯定解答来自 Trureturing 中固定版本的定理 result。",
+      "motivation": "本题检验均匀边权能否在同时优化两端各两个拉普拉斯特征值之和的情况下，仍允许某个合法权重改善一端的单个极值。下端求和只跳过第一个必然为零的特征值。",
+      "statement": "是否存在具有二阶共形刚性而缺乏一阶共形刚性的图？",
+      "title": "具有二阶共形刚性而缺乏一阶共形刚性的图"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232406-9543-TwoConformallyRigidButNotOne",
+  "review_scope": {
+    "boundary_cases": "Nonnegative weights include zero. A weighting can disconnect the support even for a connected graph. The lower sum skips just the first spectral position, so any additional zero eigenvalues still count. The order-two conjunct requires at least three vertices.",
+    "correspondence": {
+      "conclusion": "The target asserts existence of a graph satisfying both order-two inequalities together with failure of the complete order-one condition.",
+      "correspondence": "Relabeling the vertices enumerates them by a finite initial interval. Ordered adjacent endpoint pairs represent the unordered edges bijectively. Reversing the Hermitian eigenvalue index yields the source ordering, and shifting to zero-based indices yields the source sums.",
+      "definitions": "The introduction on printed pages one through three gives the weighted Laplacian, the normalization, the increasing spectrum, the two sums with multiplicity, and the two inequalities at the uniform weighting.",
+      "hypotheses": "The graph is finite, simple, connected, undirected and has an edge. The compared weightings range independently over the same closed simplex of nonnegative real edge weights with fixed total weight.",
+      "reviewer": "site-review-4dmaqTCjIKxzVZM7lkaFFerrDWTUyzPhG4CkXFtMnzE",
+      "scope": "The independent existence question is in Section 9 of the external preprint by Assumpção, Coutinho and Godsil. Trureturing is credited for the later formal solution. The neighboring questions concern different ranges or different optimization objectives.",
+      "source_statement": "The second question in the first paragraph on printed page 20 of arXiv version two asks for a graph with order-two conformal rigidity and failure of order-one conformal rigidity."
+    },
+    "dependencies": "The mathematical correspondence uses the source introduction, equation one, Definition 1.2 and Section 9. The target uses Mathlib's finite graphs, real matrices and ordered Hermitian eigenvalues. The pinned Trureturing theorem is a subsequent proof of the target.",
+    "domains": "The vertex number is natural, vertices use a finite type, weights and matrix entries are real, and the order ranges from one through one less than the vertex number.",
+    "nonvacuity": "The all-ones weighting always has the required total and lies in the admissible set. The explicit adjacency condition excludes edgeless graphs, and the connected graph from the pinned result supplies an eligible witness.",
+    "preparer": "site-publication-22a5fe6c6c7e2440395b95228585cfa2c246347d",
+    "reviewer": "site-review-4dmaqTCjIKxzVZM7lkaFFerrDWTUyzPhG4CkXFtMnzE",
+    "source_sha256": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305",
+    "target_digest": "72ab945f21d3edcd545e7398b33c418ef1b3f4817f76bac1cce6a6f91ea140a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henrique Assumpção",
+      "Gabriel Coutinho",
+      "Chris Godsil"
+    ],
+    "locator": "arXiv:2605.08508v2, Section 9, Conclusion, printed page 20, first paragraph, second question. See equation (1) and Definition 1.2 for the conventions.",
+    "path": "README.md",
+    "prior_credit": "Assumpção, Coutinho and Godsil posed the question in the cited preprint. The pinned Trureturing proof supplies a five-vertex witness.",
+    "revision": "22a5fe6c6c7e2440395b95228585cfa2c246347d",
+    "sha256": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305"
+  },
+  "source_digest": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305",
+  "sources": {
+    "README.md": {
+      "sha256": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, ∃ G : SimpleGraph (Fin n),\n    let Edge := {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2}\n    letI : Fintype Edge := Fintype.ofFinite Edge\n    let uniform : Edge → ℝ := fun _ => 1\n    let validWeight : (Edge → ℝ) → Prop := fun w =>\n      (∀ e : Edge, 0 ≤ w e) ∧ ∑ e : Edge, w e = (Fintype.card Edge : ℝ)\n    let laplacian : (Edge → ℝ) → Matrix (Fin n) (Fin n) ℝ := fun w =>\n      Matrix.of (fun row col =>\n        ∑ e : Edge, w e *\n          ((if row = e.val.1 then 1 else 0) - (if row = e.val.2 then 1 else 0)) *\n          ((if col = e.val.1 then 1 else 0) - (if col = e.val.2 then 1 else 0)))\n    let eigenvalue : (Edge → ℝ) → Fin n → ℝ := fun w i =>\n      let h : (laplacian w).IsHermitian := by\n        apply Matrix.IsHermitian.ext\n        intro row col\n        simp only [laplacian, Matrix.of_apply, star_trivial]\n        apply Finset.sum_congr rfl\n        intro e he\n        ring\n      h.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i.rev)\n    let smallestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n      ∑ i : Fin n, if 0 < i.val ∧ i.val ≤ k then eigenvalue w i else 0\n    let largestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n      ∑ i : Fin n, if n ≤ i.val + k then eigenvalue w i else 0\n    let conformallyRigid : ℕ → Prop := fun k =>\n      1 ≤ k ∧ k < n ∧\n        ∀ (w u : Edge → ℝ), validWeight w → validWeight u →\n          smallestSum w k ≤ smallestSum uniform k ∧\n            largestSum uniform k ≤ largestSum u k\n    G.Connected ∧ (∃ a : Fin n, ∃ b : Fin n, G.Adj a b) ∧\n      conformallyRigid 2 ∧ ¬ conformallyRigid 1\n",
+    "state": "preparing",
+    "target_digest": "72ab945f21d3edcd545e7398b33c418ef1b3f4817f76bac1cce6a6f91ea140a5"
+  },
+  "target_id": "proposition"
+}
