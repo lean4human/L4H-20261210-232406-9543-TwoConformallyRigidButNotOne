@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The adjacent pair rules out orders zero and one, and order two requires still more vertices.",
+      "clause": "graph-domain",
+      "conclusion": "The witness may have any finite vertex count that supports the graph and the two rigidity conditions.",
+      "definitions": "A simple graph on a finite initial interval represents a finite loopless undirected graph after relabeling.",
+      "dependencies": "Finite vertex relabeling preserves connectivity, edge weights and the spectrum of the Laplacian.",
+      "hypotheses": "The closing graph conjunct requires connectivity and an adjacent pair, precisely the source graph hypotheses.",
+      "nonvacuity": "A graph on five vertices with one missing edge from the complete graph satisfies the graph hypotheses in the pinned result.",
+      "quantifiers": "The vertex count and graph are existentially quantified, so a single eligible graph suffices for the question.",
+      "scope_and_credit": "The graph convention is set by Assumpção, Coutinho and Godsil in the first sentence of Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Loops cannot enter the subtype, and swapping the orientation changes the sign of each basis difference together.",
+      "clause": "edge-index",
+      "conclusion": "Summation and cardinality over this subtype give the sum and count over the source edge set.",
+      "definitions": "The subtype tests adjacency together with a strict order and obtains a finite enumeration of these pairs.",
+      "dependencies": "Finiteness follows from the finite vertex product and lets the target sum over the indexed edges.",
+      "hypotheses": "Symmetric adjacency admits either direction and the strict order selects the unique representative.",
+      "nonvacuity": "The adjacent pair required at the end provides an inhabitant of the edge subtype after ordering its endpoints.",
+      "quantifiers": "Every unordered edge corresponds to exactly one increasing endpoint pair in a chosen vertex numbering.",
+      "scope_and_credit": "The representation implements the unordered edges used in the source Laplacian and normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates may vanish. The underlying graph remains eligible even if the weighted support disconnects.",
+      "clause": "admissible-weights",
+      "conclusion": "The comparison later uses this same predicate on each of its two independent weight vectors.",
+      "definitions": "A real-valued function on the edge subtype is a real edge-weight vector with one coordinate per edge.",
+      "dependencies": "The finite edge enumeration identifies the cardinality in Lean with the cardinality of the source edge set.",
+      "hypotheses": "Pointwise nonnegativity and total weight equal to the edge count specify precisely the source admissible set.",
+      "nonvacuity": "The uniform weighting satisfies each bound and its sum equals the number of edges.",
+      "quantifiers": "The validity condition checks nonnegativity separately at every edge and one normalization for the whole vector.",
+      "scope_and_credit": "The closed simplex is the one defined by Assumpção, Coutinho and Godsil on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge of zero weight contributes zero, while reversing both endpoint differences preserves the matrix.",
+      "clause": "weighted-laplacian",
+      "conclusion": "The product in each summand is the corresponding entry of the scaled outer product in equation one.",
+      "definitions": "The two indicator differences are the row and column coordinates of the difference of the two standard basis vectors.",
+      "dependencies": "The real endpoint products make the matrix symmetric, which supports the Hermitian eigenvalue definition.",
+      "hypotheses": "The matrix uses the underlying edge set and the stated weights. Validity is imposed when optimizing its spectrum.",
+      "nonvacuity": "The construction is defined for the uniform weighting and for every admissible boundary weighting.",
+      "quantifiers": "For every real edge vector and each matrix entry, the definition sums one contribution per edge.",
+      "scope_and_credit": "The exact operator is the unnormalized edge-sum Laplacian introduced in the external paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An admissible vector with disconnected support can have more than one zero eigenvalue, all represented in the list.",
+      "clause": "ordered-spectrum",
+      "conclusion": "The first eigenvalue for an admissible vector is zero, and the indexed list preserves eigenvalues with their multiplicities.",
+      "definitions": "The finite cardinality cast aligns the eigenvalue domain with the vertex count, and reversal converts descending indices to ascending order.",
+      "dependencies": "Mathlib's Hermitian eigenvalues provide the sorted list. The edge outer product gives the zero row sums and nonnegative quadratic form.",
+      "hypotheses": "The symmetry proof applies to all real weights. Nonnegative weights ensure a positive semidefinite Laplacian with the constant vector in its kernel.",
+      "nonvacuity": "An eligible graph has at least two vertices, so the ordered list has a first and a second spectral position.",
+      "quantifiers": "The eigenvalue function is defined at every bounded index for every real weight vector.",
+      "scope_and_credit": "The sorting and the meaning of nontrivial eigenvalues follow the external paper's source conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower sum skips exactly the first position, retaining any other zeros that fall inside its range.",
+      "clause": "spectral-sums",
+      "conclusion": "The two ranges of spectral positions match the source lower and upper sums after converting between indexing conventions.",
+      "definitions": "In zero-based order the lower sum selects positions one through the order, and the upper sum starts at the vertex count minus the order.",
+      "dependencies": "The two sums use the same increasing spectrum and retain multiplicities through the bounded index.",
+      "hypotheses": "The valid order starts at one and is strictly below the vertex count, as in Definition 1.2.",
+      "nonvacuity": "Each selected range has exactly the stated positive number of terms when the order is in bounds.",
+      "quantifiers": "The sums select spectral positions for every admissible order and every weighting used in the inequalities.",
+      "scope_and_credit": "These are the two spectral sums used in Definition 1.2 of the external paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniform weighting has positive coordinates on every edge and preserves the original connected support.",
+      "clause": "uniform-weighting",
+      "conclusion": "The two inequalities compare against the very same uniform weighting in both spectral objectives.",
+      "definitions": "The constant real-valued edge function is exactly the all-ones vector in the source convention.",
+      "dependencies": "The identification uses the finite index of edges and the edge-count normalization in the weight predicate.",
+      "hypotheses": "The same normalization applies to this weighting since summing ones returns the edge cardinality.",
+      "nonvacuity": "The uniform weighting proves that the domain of comparison is nonempty for every eligible graph.",
+      "quantifiers": "The uniform function assigns the value one at every edge independently of the comparison vectors.",
+      "scope_and_credit": "The all-ones convention appears before Definition 1.1 and is reused by Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate uses weak inequalities, which allow other maximizers or minimizers and include all admissible boundary vectors.",
+      "clause": "rigidity-extrema",
+      "conclusion": "The lower comparison puts the uniform value on the right and the upper comparison puts it on the left.",
+      "definitions": "Order rigidity means that the lower spectral sum is maximized and the upper spectral sum is minimized at uniform weights.",
+      "dependencies": "The comparisons use the ordered spectral sums calculated from the weighted Laplacian of the same graph.",
+      "hypotheses": "Both independent comparison weights must be in the full closed simplex, and the order must be in bounds.",
+      "nonvacuity": "The uniform weighting is valid, so these comparisons express achieved extrema of nonempty sets.",
+      "quantifiers": "For each fixed valid order, the two comparison weightings are universally and independently quantified.",
+      "scope_and_credit": "Both inequalities and their conjunction are stated in Assumpção, Coutinho and Godsil's Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Valid order-one comparison weights are available, and a strict improvement on either objective suffices for failure.",
+      "clause": "existence-and-failure",
+      "conclusion": "The proposition asks for an affirmative existence witness with both order-two inequalities and a failure at order one.",
+      "definitions": "The negated order-one predicate is the failure of the combined lower and upper order-one conditions.",
+      "dependencies": "The correspondence follows from equation one and Definition 1.2, and the later Trureturing theorem proves the existential proposition.",
+      "hypotheses": "The witness is connected and contains an edge, and order two being in range also makes order one in range.",
+      "nonvacuity": "The pinned result provides a graph of order five and a legal perturbation that increases the second-smallest eigenvalue.",
+      "quantifiers": "The natural order of the graph and the graph itself are existentially quantified, with both rigidity conditions on that same graph.",
+      "scope_and_credit": "The quoted Section 9 question is due to Assumpção, Coutinho and Godsil. The later formal answer belongs to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eb9095082c1bca2fe51e927ddb82c75f440af5faa885348b4afcfcedce535cdf",
+  "repository": "lean4human/L4H-20261210-232406-9543-TwoConformallyRigidButNotOne",
+  "reviewer_operation": "site-review-4dmaqTCjIKxzVZM7lkaFFerrDWTUyzPhG4CkXFtMnzE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the full existence question on printed page 20 and the graph and spectral conventions of printed pages one through three. The frozen target retains the admissible weight boundary, the first-position convention for zero, both universal inequalities, and the order-two and order-one conditions on the same witness. The external authors proposed the question and the later Trureturing declaration proves its affirmative answer.",
+  "source_digest": "47c25a7dc4eecfbdd89168d397fbb93c98c7ec7cca0329003a4e8b08c58cb305",
+  "target_id": "proposition"
+}
